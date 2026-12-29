@@ -33,7 +33,7 @@
       name: /app
       state: directory
 
-  - name: Delete Backend Zip file:
+  - name: Delete Backend Zip file
     ansible.builtin.file:
       src: /tmp/backend.zip
       state: absent
