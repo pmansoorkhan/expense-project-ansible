@@ -29,7 +29,7 @@
       # value: "{{ item.instances[0].private_ip_address }}"
       wait: false
     loop: "{{ instances }}"
-
+    when: action== "destroy"
 
 
 
