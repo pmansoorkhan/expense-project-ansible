@@ -1,0 +1,62 @@
+- name: Configure the Backend Server
+  hosts: backend
+  become: yes
+
+  tasks: 
+  - name: Enable the NodeJs Module
+    ansible.builtin.command: dnf module enable nodejs:20 -y
+
+  - name: Install NodeJs module
+    ansible.builtin.dnf: 
+      name: nodejs
+      state: present
+
+  - name: Update openssl packages too not break SSH login
+    ansible.builtin.command: dnf update -y openssh openssh-server openssh-clients
+
+  - name: Create System User
+    ansible.builtin.user:
+      name: expense
+      state: present
+      home: /app
+      system: true
+      shell: /sbin/nologin
+      comment: "Expense system user" 
+
+  - name: Delete App Directory
+    ansible.builtin.file:
+      name: /app
+      state: absent
+
+  - name: Create App Directory
+    ansible.builtin.file:
+      name: /app
+      state: directory
+
+  - name: Delete Backend Zip file:
+    ansible.builtin.file:
+      src: /tmp/backend.zip
+      state: absent
+
+  - name: Download Backend Zip file
+    ansible.builtin.get_url:
+      url: https://expense-joindevops.s3.us-east-1.amazonaws.com/expense-backend-v2.zip
+      dest:  /tmp/backend.zip           
+
+  - name: Unzip the Backend file
+    ansible.builtin.unarchive:
+      src: /tmp/backend.zip
+      dest: /app
+      remote_src: yes
+
+  - name: Install Dependencies
+    community.general.npm:
+      path: /app
+
+  - name: Copy the  Backend Service
+    ansible.builitin.template:
+      src: backend.service
+      dest: /etc/systemd/system/backend.service
+
+  - name:     
+
