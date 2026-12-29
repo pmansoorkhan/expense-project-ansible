@@ -8,7 +8,7 @@
     Domain_Name: "mittu.online"
     action: "create"
     env: "dev"
-    instances: []
+    instances: 
 
   tasks: 
   - name: Create EC2 Instances
