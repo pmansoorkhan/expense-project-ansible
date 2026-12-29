@@ -24,7 +24,7 @@
         Name: "{{ item }}-{{ env }}"
        
     loop: "{{ instances}}"
-    register: "{{ ec2_output }}" 
+    register: ec2_output
     when: action== "create"
 
   - name: Print the EC2 Information
