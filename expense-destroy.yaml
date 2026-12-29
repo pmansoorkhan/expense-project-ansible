@@ -1,40 +1,88 @@
 
-- name: Deleting  Route53 Records and ec2 instances 
+- name: Delete Expense EC2 Instances and Route53 Records
   hosts: all
   connection: local
+
   vars:
-    AMI_ID: "ami-0055977a6e828a4f4"
-    SG_ID: "sg-046c1f5818bea5c05"
     Domain_Name: "mittu.online"
     action: "destroy"
     env: "dev"
     instances: ""
 
-  tasks: 
-  - name: Delete Expense Route53 Record
-    amazon.aws.route53:
-      state: absent
-      zone: "{{ Domain_Name }}"
-      record: "expense-{{ env }}.{{ Domain_Name }}"
-      type: A
-      ttl: 1
-      wait: false
-    when: action== "destroy"  
+  tasks:
 
-  - name: Delete all the Route53 Records
-    amazon.aws.route53:
-      state: absent
-      zone: "{{ Domain_Name }}"
-      record: "{{ item.item }}-{{ env }}.{{ Domain_Name }}" 
-      type: A
-      ttl: 1
-      wait: false
-    loop: "{{ instances }}"
-    when: action== "destroy"
+    # Delete individual Route53 records
+    - name: Delete Route53 records of all servers
+      amazon.aws.route53:
+        state: absent
+        zone: "{{ Domain_Name }}"
+        record: "{{ item }}-{{ env }}.{{ Domain_Name }}"
+        type: A
+        wait: true
+      loop: "{{ instances }}"
+      when: action == "destroy"
+
+    # Delete Expense Route53 record
+    - name: Delete Expense Route53 record
+      amazon.aws.route53:
+        state: absent
+        zone: "{{ Domain_Name }}"
+        record: "expnese-{{ env }}.{{ Domain_Name }}"
+        type: A
+        wait: true
+      when: action == "destroy"
+
+    # Delete EC2 instances
+    - name: Delete EC2 Instances
+      amazon.aws.ec2_instance:
+        state: absent
+        filters:
+          "tag:Project": "Expense"
+          "tag:Environment": "{{ env }}"
+          "tag:Component": "{{ item }}"
+      loop: "{{ instances }}"
+      when: action == "destroy"
 
 
 
-    
+
+
+
+
+
+
+# - name: Deleting  Route53 Records and ec2 instances 
+#   hosts: all
+#   connection: local
+#   vars:
+#     AMI_ID: "ami-0055977a6e828a4f4"
+#     SG_ID: "sg-046c1f5818bea5c05"
+#     Domain_Name: "mittu.online"
+#     action: "destroy"
+#     env: "dev"
+#     instances: ""
+
+#   tasks: 
+#   - name: Delete Expense Route53 Record
+#     amazon.aws.route53:
+#       state: absent
+#       zone: "{{ Domain_Name }}"
+#       record: "expense-{{ env }}.{{ Domain_Name }}"
+#       type: A
+#       ttl: 1
+#       wait: false
+#     when: action== "destroy"  
+
+#   - name: Delete all the Route53 Records
+#     amazon.aws.route53:
+#       state: absent
+#       zone: "{{ Domain_Name }}"
+#       record: "{{ item.item }}-{{ env }}.{{ Domain_Name }}" 
+#       type: A
+#       ttl: 1
+#       wait: false
+#     loop: "{{ instances }}"
+#     when: action== "destroy"
 
 
 
