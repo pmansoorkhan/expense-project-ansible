@@ -18,7 +18,7 @@
         zone: "{{ Domain_Name }}"
         record: "{{ item }}-{{ env }}.{{ Domain_Name }}"
         type: A
-        wait: true
+        wait: false
       loop: "{{ instances }}"
       when: action == "destroy"
 
@@ -29,19 +29,29 @@
         zone: "{{ Domain_Name }}"
         record: "expnese-{{ env }}.{{ Domain_Name }}"
         type: A
-        wait: true
+        wait: false
+      when: action == "destroy"
+
+    - name: delete the ec2 instances
+      amazon.aws.ec2_instance:
+        state: absent
+        name: "{{ item }}-{{ env }}"
+        instance_type: "t3.micro"
+        image_id: "{{ AMI_ID }}"
+        wait: false
+      loop: "{{ instances}}"
       when: action == "destroy"
 
     # Delete EC2 instances
-    - name: Delete EC2 Instances
-      amazon.aws.ec2_instance:
-        state: absent
-        filters:
-          "tag:Project": "Expense"
-          "tag:Environment": "{{ env }}"
-          "tag:Component": "{{ item }}"
-      loop: "{{ instances }}"
-      when: action == "destroy"
+    # - name: Delete EC2 Instances
+    #   amazon.aws.ec2_instance:
+    #     state: absent
+    #     filters:
+    #       "tag:Project": "Expense"
+    #       "tag:Environment": "{{ env }}"
+    #       "tag:Component": "{{ item }}"
+    #   loop: "{{ instances }}"
+    #   when: action == "destroy"
 
 
 
