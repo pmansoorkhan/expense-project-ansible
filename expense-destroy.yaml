@@ -17,7 +17,7 @@
       zone: "{{ Domain_Name }}"
       record: "expense-{{ env }}.{{ Domain_Name }}"
       type: A
-      # value: "{{ item.instances[0].public_ip_address }}"
+      ttl: 1
       wait: false
     when: action== "destroy"  
 
@@ -27,7 +27,7 @@
       zone: "{{ Domain_Name }}"
       record: "{{ item.item }}-{{ env }}.{{ Domain_Name }}" 
       type: A
-      # value: "{{ item.instances[0].private_ip_address }}"
+      ttl: 1
       wait: false
     loop: "{{ instances }}"
     when: action== "destroy"
