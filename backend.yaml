@@ -7,7 +7,9 @@
 
   - name: Install NodeJs module
     ansible.builtin.dnf: 
-      name: nodejs
+      name: 
+      - nodejs
+      - mysql
       state: present
 
   - name: Update openssl packages too not break SSH login
@@ -56,4 +58,15 @@
     ansible.builtin.template:
       src: backend.service
       dest: /etc/systemd/system/backend.service    
+
+  - name: Reload the systemd services
+    ansible.builtin.systemd_services:
+      daemon_reload: true
+
+  - name: Start and Enable the backend service
+    ansible.builtin.service:
+      name: backend
+      state: restarted
+      enabled: yes
+              
 
