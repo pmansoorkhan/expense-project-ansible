@@ -8,7 +8,7 @@
     Domain_Name: "mittu.online"
     action: "create"
     env: "dev"
-    instances: ""
+    instances: []
 
   tasks: 
   - name: Create EC2 Instances
@@ -17,6 +17,8 @@
       image_id: "{{ AMI_ID }}"
       security_group: "{{ SG_ID }}"
       name: "{{ item }}-{{ env }}"
+      wait: true
+      overwrite: true
       tags: 
         Project: "Expense"
         Component: "{{ item }}"
@@ -33,7 +35,7 @@
     when: action == "create"   
 
 
-  - name: Create Route53 Records
+  - name: Create Route53 Records for all the servers
     amazon.aws.route53:
       state: present
       zone: "{{ Domain_Name }}"
@@ -50,13 +52,15 @@
     amazon.aws.route53:
       state: present
       zone: "{{ Domain_Name }}"
-      record: "expnese-{{ env }}.{{Domain_Name}}" # expense-dev.mittu.online
+      record: "expese-{{ env }}.{{Domain_Name}}" # expense-dev.mittu.online
       type: A
       ttl: 1
       value: "{{item.instances[0].public_ip_address }}"
       wait: true
       overwrite: true
     loop: "{{ ec2_output.results }}"
-    when: action == "create"
+    when:
+    - action == "create"
+    - item.item== "frontend"
     
       
