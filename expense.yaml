@@ -30,4 +30,19 @@
   - name: Print the EC2 Information
     ansible.builtin.debug:
       msg: "{{ ec2_output }}"
-    when: action == "create"    
+    when: action == "create"   
+
+
+  - name: Create Route53 Records
+    amazon.aws.route53:
+      state: present
+      zone: "{{ Domain_Name }}"
+      record: "{{ item.item }}-{{ env }}.{{ Domain_Name }}"
+      type: A
+      ttl: 1
+      value: "{{ item.instances[0].private_ip_address }}"
+      wait: true
+      overwrite: true
+    loop: "{{ ec2_output.results }}"
+    when: action== "create"
+       
