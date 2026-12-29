@@ -1,0 +1,19 @@
+- name: Configure the MYSQL server  
+  hosts: mysql
+  become: yes
+  
+  tasks:
+  - name: Install MySQL Server 8.0.x
+    ansible.builtin.dnf:
+      name: mysql-server
+      state: present
+
+  - name: Start and Enable MySQL Service 
+    ansible.builtin.service:
+      name: mysqld
+      state: restarted
+      enabled: yes
+
+
+  - name: Setup the Root Password 
+    ansible.builtin.command: mysql_secure_installation --set-root-pass "{{ MYSQL_PSWD }}"      
