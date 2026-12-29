@@ -54,7 +54,7 @@
       path: /app
 
   - name: Copy the  Backend Service
-    ansible.builitin.template:
+    ansible.builtin.template:
       src: backend.service
       dest: /etc/systemd/system/backend.service
 
