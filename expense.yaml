@@ -22,7 +22,7 @@
         Component: "{{ item }}"
         Environment: "{{ env }}"
         Name: "{{ item }}-{{ env }}"
-        Created for: "{{ Testing purpose}}"
+        
     loop: "{{ instances}}"
     when: action== "create"
 
