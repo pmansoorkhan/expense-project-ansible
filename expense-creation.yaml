@@ -26,12 +26,12 @@
        
     loop: "{{ instances }}"
     register: ec2_output
-    when: action== "create"
+    #when: action== "create"
 
   - name: Print the EC2 Information
     ansible.builtin.debug:
       msg: "{{ ec2_output }}"
-    when: action == "create"   
+    #when: action == "create"   
 
 
   - name: Create Route53 Records for all the servers
@@ -45,7 +45,7 @@
       wait: true
       overwrite: true
     loop: "{{ ec2_output.results }}"
-    when: action== "create"
+    #when: action== "create"
 
   - name: Create Expense Route53 Record
     amazon.aws.route53:
@@ -59,7 +59,7 @@
       overwrite: true
     loop: "{{ ec2_output.results }}"
     when:
-    - action== "create"
+    #- action== "create"
     - item.item== "frontend"
     
       
