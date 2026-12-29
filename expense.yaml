@@ -22,8 +22,9 @@
         Component: "{{ item }}"
         Environment: "{{ env }}"
         Name: "{{ item }}-{{ env }}"
-    register: "{{ ec2_output }}"    
+       
     loop: "{{ instances}}"
+    register: "{{ ec2_output }}" 
     when: action== "create"
 
   - name: Print the EC2 Information
