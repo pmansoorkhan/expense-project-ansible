@@ -1,9 +1,6 @@
 - name: Configure the Backend Server
   hosts: backend
   become: yes
-  vars:
-    MYSQL-SERVER-IPADDRESS: "mysql-dev.shannu.online"
-
   tasks: 
   - name: Enable the NodeJs Module
     ansible.builtin.command: dnf module enable nodejs:20 -y
