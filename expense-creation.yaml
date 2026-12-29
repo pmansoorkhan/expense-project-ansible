@@ -18,7 +18,6 @@
       security_group: "{{ SG_ID }}"
       name: "{{ item }}-{{ env }}"
       wait: true
-      overwrite: true
       tags: 
         Project: "Expense"
         Component: "{{ item }}"
