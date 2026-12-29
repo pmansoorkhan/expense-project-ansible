@@ -27,7 +27,7 @@
       amazon.aws.route53:
         state: absent
         zone: "{{ Domain_Name }}"
-        record: "expnese-{{ env }}.{{ Domain_Name }}"
+        record: "expense-{{ env }}.{{ Domain_Name }}"
         type: A
         wait: false
       when: action == "destroy"
