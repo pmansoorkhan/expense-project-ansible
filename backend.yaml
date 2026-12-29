@@ -1,6 +1,7 @@
 - name: Configure the Backend Server
   hosts: backend
   become: yes
+  MYSQL-SERVER-IPADDRESS: "mysql-dev.shannu.online"
 
   tasks: 
   - name: Enable the NodeJs Module
@@ -53,7 +54,7 @@
     community.general.npm:
       path: /app
 
-  - name: Copy the  Backend Service
+  - name: Copy the Backend Service
     ansible.builtin.template:
       src: backend.service
       dest: /etc/systemd/system/backend.service    
