@@ -1,7 +1,8 @@
 - name: Configure the Backend Server
   hosts: backend
   become: yes
-  MYSQL-SERVER-IPADDRESS: "mysql-dev.shannu.online"
+  vars:
+    MYSQL-SERVER-IPADDRESS: "mysql-dev.shannu.online"
 
   tasks: 
   - name: Enable the NodeJs Module
