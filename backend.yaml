@@ -33,9 +33,9 @@
       name: /app
       state: directory
 
-  - name: Delete Backend component
+  - name: Delete Backend Zip file
     ansible.builtin.file:
-      src: /tmp/backend.zip
+      path: /tmp/backend.zip
       state: absent
 
   - name: Download Backend Zip file
