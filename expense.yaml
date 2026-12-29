@@ -22,11 +22,11 @@
         Component: "{{ item }}"
         Environment: "{{ env }}"
         Name: "{{ item }}-{{ env }}"
-        
+    register: "{{ ec2_output }}"    
     loop: "{{ instances}}"
     when: action== "create"
 
   - name: Print the EC2 Information
     ansible.builtin.debug:
-      msg: "{{ ec2_output}}"
+      msg: "{{ ec2_output }}"
     when: action == "create"    
