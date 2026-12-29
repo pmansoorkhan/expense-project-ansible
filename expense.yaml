@@ -45,4 +45,18 @@
       overwrite: true
     loop: "{{ ec2_output.results }}"
     when: action== "create"
-       
+
+  - name: Create Expense Route53 Record
+    amazon.aws.route53:
+      state: present
+      zone: "{{ Domain_Name }}"
+      record: "expnese-{{ env }}.{{Domain_Name}}" # expense-dev.mittu.online
+      type: A
+      ttl: 1
+      value: "{{item.instances[0].public_ip_address }}"
+      wait: true
+      overwrite: true
+    loop: "{{ ec2_output.results }}"
+    when:
+    - item.item == "frontend"
+      action == "create"
