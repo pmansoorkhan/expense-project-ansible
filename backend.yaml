@@ -7,13 +7,16 @@
 
   - name: Install NodeJs module  and MYSQL client package 
     ansible.builtin.dnf: 
-      name: 
+      name: "{{ item }}"
+      state: present
+    loop:  
       - nodejs
       - mysql
-      state: present
-
-  - name: Update openssl packages too not break SSH login
-    ansible.builtin.command: dnf update -y openssh openssh-server openssh-clients
+      - openssh-server
+      - openssh-clients
+      
+  # - name: Update openssl packages too not break SSH login
+  #   ansible.builtin.command: dnf update -y openssh openssh-server openssh-clients
 
   - name: Create System User
     ansible.builtin.user:
@@ -61,7 +64,7 @@
 
 
   - name: Check products is loaded or not
-    ansible.builtin.shell:  mysql -h '{{ MYSQL_HOST }}' -uroot -p'{{ MYSQL_PSWD }}' -e 'show databases;' | grep backend 
+    ansible.builtin.shell:  mysql -h '{{ MYSQL_HOST }}' -uroot -p'{{ MYSQL_PSWD }}' -e 'show databases;' | grep backend | wc -l
     ignore_errors: true
     changed_when: false
     register: backend_db
