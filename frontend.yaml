@@ -34,19 +34,19 @@
       dest: /usr/share/nginx/html
       remote_src:  yes
 
-  - name: Remove the default nginx.conf
-    ansible.builtin.file:
-      path: /etc/nginx/nginx.conf
-      state: absent
+  # - name: Remove the default nginx.conf
+  #   ansible.builtin.file:
+  #     path: /etc/nginx/nginx.conf
+  #     state: absent
 
   - name: Copy the Expense conf
     ansible.builtin.template:
       src: expense.conf 
-      dest: /etc/nginx/expense.conf  
+      dest: /etc/nginx/default.d/expense.conf 
 
-  - name: Reload the Daemon service
-    ansible.builtin.systemd_service:
-      daemon_reload: true
+  # - name: Reload the Daemon service
+  #   ansible.builtin.systemd_service:
+  #     daemon_reload: true
 
   - name: Start and Enable nginx service
     ansible.builtin.service:
