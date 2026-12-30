@@ -61,16 +61,18 @@
 
 
   - name: Check products is loaded or not
-    ansible.builtin.command:  mysql -h '{{ MYSQL_HOST }}' -uroot -p'{{ MYSQL_PSWD }}' -e 'show databases;' | grep backend \n 
+    ansible.builtin.shell:  mysql -h '{{ MYSQL_HOST }}' -uroot -p'{{ MYSQL_PSWD }}' -e 'show databases;' | grep backend 
+    ignore_errors: true
+    #changed_when: false
     register: backend_db
 
   - name: Print the backend products
     ansible.builtin.debug:
-      msg: "{{ backend_db }}"  
+      msg: "{{ 'Backend database is loaded' if backend_db.rc == 0 else 'Backend database is not loaded' }}"  
 
   - name: Load the products
     ansible.builtin.shell: mysql -h '{{ MYSQL_HOST }}' -uroot -p'{{ MYSQL_PSWD }}' < /app/schema/backend.sql
-    when: backend_db.stdout | int < 0 
+    when: if backend_db.rc == 0 
 
   - name: Reload the systemd services
     ansible.builtin.systemd_service:
